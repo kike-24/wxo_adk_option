@@ -1,0 +1,12 @@
+spec_version: v1
+kind: knowledge_base
+name: sales_knowledge_base_<イニシャル>
+description: |
+  人材ビジネス（派遣・紹介・RPO等）の法人営業担当者向け社内ナレッジベースです。
+  人材業界の市場トレンド・業種別採用動向、および法人営業における提案ノウハウが含まれています。
+  顧客企業の訪問前調査や、提案内容・クロージング戦略の検討に活用してください。
+documents:
+  - knowledge/hr_industry_trends.txt
+  - knowledge/hr_sales_knowledge.txt
+vector_index:
+  embeddings_model_name: ibm/slate-125m-english-rtrvr-v2

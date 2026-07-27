@@ -1,0 +1,25 @@
+site_name: ADK ハンズオン - ナレッジ Option
+
+docs_dir: docs
+
+theme:
+  name: material
+  language: ja
+  features:
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - attr_list
+
+plugins:
+  - search
+
+nav:
+  - ホーム: index.md
+  - ナレッジ Lab: knowledge.md
+  - フロー Lab: flow.md
+  - プラグイン Lab: plugin.md
