@@ -60,7 +60,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#option" class="md-skip">
+        <a href="#_1" class="md-skip">
           コンテンツにスキップ
         </a>
       
@@ -242,7 +242,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       シナリオ一覧
     </span>
@@ -378,7 +378,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       シナリオ一覧
     </span>
@@ -429,10 +429,10 @@
 
 
 
-<h1 id="option">Option シナリオ一覧</h1>
+<h1 id="_1">はじめに</h1>
 <p>このフォルダは、<code>wxo_adk</code> ハンズオンの<strong>追加オプションシナリオ</strong>集です。<br />
 <a href="../wxo_adk/tools.md">ツール</a> のLabまでが完了していることを前提とします。</p>
-<h2 id="_1">シナリオ一覧</h2>
+<h2 id="_2">シナリオ一覧</h2>
 <table>
 <thead>
 <tr>
@@ -447,21 +447,21 @@
 <tr>
 <td style="text-align: center;">1</td>
 <td><a href="knowledge/">ナレッジ Lab</a></td>
-<td><code>finance_agent</code> にナレッジベース（RAG）を追加し、ツールと社内文書を組み合わせる</td>
+<td><code>finance_agent</code> に組み込みナレッジベース（RAG）を追加し、リアルタイム財務データ（ツール）× 社内営業ノウハウ（ナレッジ）を組み合わせる</td>
 <td>ツール Lab 完了</td>
 <td style="text-align: center;">約30分</td>
 </tr>
 <tr>
 <td style="text-align: center;">2</td>
 <td><a href="flow/">フロー Lab</a></td>
-<td><code>finance_agent</code> をエージェントノードとして組み込んだ Agentic Workflow を構築する</td>
+<td><code>finance_agent</code> をエージェントノードとして組み込んだ Agentic Workflow を構築し、企業リストの訪問前調査レポートを一括生成する</td>
 <td>ナレッジ Lab 完了</td>
 <td style="text-align: center;">約45分</td>
 </tr>
 <tr>
 <td style="text-align: center;">3</td>
 <td><a href="plugin/">プラグイン Lab</a></td>
-<td>Pre-invoke プラグインで <code>report_agent</code> に営業部限定のアクセス制御を追加する</td>
+<td>Pre-invoke プラグインで <code>report_agent</code> に <code>ALLOW_ACCESS</code> フラグと <code>DENIED_USERS</code> リストによるアクセス制御を追加する</td>
 <td>フロー Lab 完了</td>
 <td style="text-align: center;">約30分</td>
 </tr>
@@ -470,20 +470,84 @@
 <hr />
 <h2 id="1-lab">シナリオ①：ナレッジ Lab</h2>
 <p><strong>シナリオ：営業担当者向け訪問前企業調査エージェント</strong></p>
-<p>既存の <code>finance_agent_&lt;イニシャル&gt;</code>（yfinanceツール付き）にナレッジベースを追加し、
+<p>既存の <code>finance_agent_&lt;イニシャル&gt;</code>（yfinance ツール付き）に<strong>組み込みナレッジベース（Built-in Milvus）</strong>を追加し、
 <strong>リアルタイムの財務データ（ツール）× 社内営業ノウハウ（ナレッジ）</strong> を組み合わせたエージェントを構築します。</p>
+<p>登録する社内文書は以下の2ファイルです。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hr_industry_trends.txt</code></td>
+<td>人材業界トレンドと市場動向</td>
+</tr>
+<tr>
+<td><code>hr_sales_knowledge.txt</code></td>
+<td>人材ビジネス法人営業ノウハウ集</td>
+</tr>
+</tbody>
+</table>
+<p>完成後は、株価・財務指標はツールで取得しつつ、業界知識や提案ノウハウはナレッジベースから検索して回答する <strong>RAG エージェント</strong> になります。</p>
 <hr />
 <h2 id="2-lab">シナリオ②：フロー Lab</h2>
 <p><strong>シナリオ：複数企業の訪問前調査レポート一括生成フロー</strong></p>
 <p><code>finance_agent_&lt;イニシャル&gt;</code>（ナレッジ付き）を<strong>エージェントノード</strong>として活用し、
-Foreach Node・Branch Node・Prompt Node を組み合わせた <strong>Agentic Workflow</strong> を構築します。
-企業リストを渡すだけで、全社分の訪問前調査レポートを自動生成します。</p>
+以下のノードを組み合わせた <strong>Agentic Workflow</strong> を構築します。</p>
+<table>
+<thead>
+<tr>
+<th>ノード</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foreach Node</strong></td>
+<td>企業リストを1社ずつ反復処理する</td>
+</tr>
+<tr>
+<td><strong>Agent Node</strong></td>
+<td><code>finance_agent_&lt;イニシャル&gt;</code> を呼び出して財務情報と提案ポイントを取得する</td>
+</tr>
+<tr>
+<td><strong>Branch Node</strong>（オプション）</td>
+<td>取得した業種（sector）で処理を分岐する</td>
+</tr>
+<tr>
+<td><strong>Prompt Node</strong>（オプション）</td>
+<td>業種別の観点でレポートを整形する</td>
+</tr>
+</tbody>
+</table>
+<p>企業リストを渡すだけで全社分の訪問前調査レポートを自動生成します。フローは <code>visit_report_flow_&lt;イニシャル&gt;</code> としてインポートし、新たに作成する <code>report_agent_&lt;イニシャル&gt;</code> に紐付けて使います。</p>
 <hr />
 <h2 id="3-lab">シナリオ③：プラグイン Lab</h2>
 <p><strong>シナリオ：営業部限定アクセス制御</strong></p>
-<p><code>report_agent_&lt;イニシャル&gt;</code> に Pre-invoke プラグインを追加し、
-<strong>Connection（Key-Value）のフラグを切り替えるだけ</strong>でアクセスの許可・拒否をコントロールします。
-コードの再インポートなしにリアルタイムで動作を変更できることを体験します。</p>
+<p><code>report_agent_&lt;イニシャル&gt;</code> に <strong>Pre-invoke プラグイン</strong>（<code>sales_access_plugin_&lt;イニシャル&gt;</code>）を追加し、
+以下の2つの設定だけでアクセスの許可・拒否をコントロールします。</p>
+<table>
+<thead>
+<tr>
+<th>設定</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALLOW_ACCESS</code> フラグ</td>
+<td><code>False</code> にするだけで全員拒否（メンテナンスモード）に切り替え</td>
+</tr>
+<tr>
+<td><code>DENIED_USERS</code> リスト</td>
+<td>拒否したいユーザーのメールアドレスを列挙</td>
+</tr>
+</tbody>
+</table>
+<p>プラグインを再インポートするだけで設定が即時反映されるため、エージェント本体のコードを変更することなくリアルタイムでアクセス制御を変更できます。</p>
 
 
 

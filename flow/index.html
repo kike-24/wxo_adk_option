@@ -356,6 +356,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      発展：Toolkit について
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -476,6 +485,15 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      発展：Toolkit について
     </span>
   </a>
   
@@ -939,6 +957,56 @@
 <li>（オプション）<strong>Prompt Node</strong> で LLM を直接呼び出し、業種別の観点でレポートを整形しました</li>
 </ul>
 <p>フローを使うことで、エージェントを「会話の相手」としてではなく「処理の部品」として活用し、より複雑な業務ロジックを自動化できます。</p>
+<hr />
+<h2 id="toolkit">発展：Toolkit について</h2>
+<p>このシナリオでは <code>get_stock_quote</code> と <code>get_company_info</code> を<strong>個別のツール</strong>としてインポートしました。これは最も手軽な方法ですが、フロー内で Foreach が実行されるたびに各ツールが呼び出されるため、ツール呼び出し数が多くなるほど起動オーバーヘッドが積み重なります。</p>
+<p>ADKには、複数の関連ツールを1つのまとまりとして管理・実行する <strong>Toolkit（ツールキット）</strong> という仕組みがあります。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>起動モデル</th>
+<th>向いているケース</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>スタンドアロンツール</strong>（今回）</td>
+<td>ツール呼び出しごとにプロセス起動（約100〜300ms のオーバーヘッド）</td>
+<td>プロトタイプ・呼び出し頻度が低い場合</td>
+</tr>
+<tr>
+<td><strong>Toolkit</strong></td>
+<td>共有プロセスで実行（起動後はオーバーヘッドなし）</td>
+<td>頻繁に呼び出す複数の関連ツールをまとめたい場合</td>
+</tr>
+</tbody>
+</table>
+<p><code>get_stock_quote</code> と <code>get_company_info</code> のように<strong>関連性が高く・フローから繰り返し呼ばれるツール</strong>は、Toolkit としてまとめると呼び出しごとの待ち時間を削減できます。ただし、Toolkit 内の全ツールは<strong>スレッドセーフ</strong>である必要があります。</p>
+<p><strong>ファイル構造サンプル</strong></p>
+<p>スタンドアロンツール（今回）とToolkitに移行した場合のフォルダ構成の違いは以下の通りです。</p>
+<div class="highlight"><pre><span></span><code># ── 今回（スタンドアロンツール）──────────────────────
+tools/
+├── get_stock_quote.py       # orchestrate tools import -k python -f で個別インポート
+└── get_company_info.py      # orchestrate tools import -k python -f で個別インポート
+
+# ── Toolkit に移行した場合 ─────────────────────────
+finance_toolkit/             # ツールをまとめるフォルダ（package_root）
+├── get_stock_quote.py       # @tool デコレータは変更不要
+├── get_company_info.py      # @tool デコレータは変更不要
+└── requirements.txt         # 共通の依存ライブラリ（yfinance など）
+</code></pre></div>
+<p>Toolkit に移行する場合のインポートコマンドは以下の通りです。</p>
+<div class="highlight"><pre><span></span><code>orchestrate<span class="w"> </span>toolkits<span class="w"> </span>add<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kind<span class="w"> </span>python<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>finance_toolkit_&lt;イニシャル&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--description<span class="w"> </span><span class="s2">&quot;株価・企業情報取得ツールキット&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--package_root<span class="w"> </span>./finance_toolkit
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Toolkit を試すには</p>
+<p>各ツールファイルの <code>@tool</code> デコレータや関数定義は変更不要です。フォルダにまとめて <code>toolkits add</code> コマンドを実行するだけで移行できます。詳細は <a href="https://developer.watson-orchestrate.ibm.com/tools/toolkits/python_toolkits">ADK 公式ドキュメント</a> を参照してください。</p>
+</div>
 
 
 
