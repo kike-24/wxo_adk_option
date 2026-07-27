@@ -1,0 +1,831 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../flow/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>ナレッジ Lab - ADK ハンズオン - ナレッジ Option</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href=".." title="ADK ハンズオン - ナレッジ Option" class="md-header__button md-logo" aria-label="ADK ハンズオン - ナレッジ Option" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ADK ハンズオン - ナレッジ Option
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ナレッジ Lab
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ADK ハンズオン - ナレッジ Option" class="md-nav__button md-logo" aria-label="ADK ハンズオン - ナレッジ Option" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ADK ハンズオン - ナレッジ Option
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ホーム
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ナレッジ Lab
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ナレッジ Lab
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      環境のactivate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースとは
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジ用ドキュメントの格納
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースの作成
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースのインポート
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      エージェントへのナレッジベースの追加
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      エージェントの動作確認
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースの管理コマンド
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    フロー Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    プラグイン Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      環境のactivate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースとは
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジ用ドキュメントの格納
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースの作成
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースのインポート
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      エージェントへのナレッジベースの追加
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      エージェントの動作確認
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      ナレッジベースの管理コマンド
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">ナレッジを活用したエージェントを作ってみよう！</h1>
+<p>これまでのLabでは、<code>finance_agent</code> に yfinance ツールを連携させ、企業のリアルタイム株価や財務指標を取得できるようにしました。しかし、リアルタイムの数値データだけでは「この企業にどんな提案をすべきか」「この業界ではどんな課題が語られているか」といった<strong>文脈・ノウハウ</strong>をエージェントが回答することはできません。</p>
+<p>このLabでは、<strong>ナレッジベース</strong>（組み込み Milvus）を使って、社内の営業ノウハウ・人材業界トレンド情報をエージェントに組み込みます。完成後は以下のような役割分担が実現します。</p>
+<table>
+<thead>
+<tr>
+<th>情報の種類</th>
+<th>取得手段</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>リアルタイムの株価・財務指標</td>
+<td>ツール（yfinance）</td>
+<td>株価、PER、PBR</td>
+</tr>
+<tr>
+<td>業界知識・提案ノウハウ（社内文書）</td>
+<td><strong>ナレッジベース（今回）</strong></td>
+<td>人材業界トレンド、営業ノウハウ集</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>このLabは <strong>tool</strong> のLabが完了していることを前提とします。<code>finance_agent</code> に <code>get_stock_quote</code> と <code>get_company_info</code> が追加されている状態から始めてください。</p>
+</div>
+<h2 id="activate">環境のactivate</h2>
+<ol>
+<li>SaaS環境がactivateされていることを確認します。
+    <div class="highlight"><pre><span></span><code>    orchestrate env list
+</code></pre></div>
+    対象のSaaS環境に <code>*</code>（アスタリスク）が付いていれば準備完了です。まだの場合は以下のコマンドでactivateしてください。
+    <div class="highlight"><pre><span></span><code>    orchestrate env activate &lt;your-env-name&gt;
+</code></pre></div></li>
+</ol>
+<h2 id="_2">ナレッジベースとは</h2>
+<p>watsonx Orchestrate のナレッジベースは、ドキュメントをベクトル化してインデックスに格納し、ユーザーの問い合わせに対して関連情報を検索・回答する仕組みです（RAG: Retrieval-Augmented Generation）。</p>
+<p>ナレッジベースには以下の2種類があります。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>説明</th>
+<th>ユースケース</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>組み込み（Built-in）</strong></td>
+<td>watsonx Orchestrate に内蔵された Milvus インスタンスを使用。ドキュメントをアップロードするだけで利用可能。</td>
+<td>手軽に始めたい場合、既存インスタンスがない場合</td>
+</tr>
+<tr>
+<td>外部（External）</td>
+<td>既存の Milvus / Elasticsearch インスタンスに接続。</td>
+<td>既存の社内検索基盤を活用したい場合</td>
+</tr>
+</tbody>
+</table>
+<p>このLabでは<strong>組み込み（Built-in）</strong>を使用します。</p>
+<h2 id="_3">ナレッジ用ドキュメントの格納</h2>
+<p>ハンズオン講師から配布された2つのドキュメントファイルを格納します。</p>
+<ol>
+<li>
+<p><code>knowledge</code> フォルダを作成します。</p>
+<div class="highlight"><pre><span></span><code>    mkdir knowledge
+</code></pre></div>
+</li>
+<li>
+<p>講師から受け取った以下の2ファイルを、作成した <code>knowledge</code> フォルダの中にコピーしてください。</p>
+<ul>
+<li><code>hr_industry_trends.txt</code> ─ 人材業界トレンドと市場動向</li>
+<li><code>hr_sales_knowledge.txt</code> ─ 人材ビジネス法人営業ノウハウ集</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>ドキュメントの内容を確認し、どのような情報が含まれているかを把握しておいてください。
+ナレッジベースはPDF、DOCX、TXT、CSV、XLSX、PPTX、HTMLなどのフォーマットをサポートしています（Markdownは非対応）。</p>
+</div>
+</li>
+</ol>
+<h2 id="_4">ナレッジベースの作成</h2>
+<ol>
+<li>
+<p><code>knowledge</code> フォルダ配下に、以下の内容で <code>sales_knowledge_base_&lt;イニシャル&gt;.yaml</code> ファイルを作成します。</p>
+<div class="highlight"><span class="filename">sales_knowledge_base_<イニシャル>.yaml</span><pre><span></span><code><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">knowledge_base</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sales_knowledge_base_&lt;イニシャル&gt;</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">  </span><span class="no">人材ビジネス（派遣・紹介・RPO等）の法人営業担当者向け社内ナレッジベースです。</span>
+<span class="w">  </span><span class="no">人材業界の市場トレンド・業種別採用動向、および法人営業における提案ノウハウが含まれています。</span>
+<span class="w">  </span><span class="no">顧客企業の訪問前調査や、提案内容・クロージング戦略の検討に活用してください。</span>
+<span class="nt">documents</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hr_industry_trends.txt</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hr_sales_knowledge.txt</span>
+<span class="nt">vector_index</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">embeddings_model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ibm/slate-125m-english-rtrvr-v2</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>embeddings_model_name</code> は省略可能です。省略した場合は <code>ibm/slate-125m-english-rtrvr-v2</code> がデフォルトとして使用されます。<br />
+<code>documents</code> にはYAMLファイルからの相対パスでドキュメントを指定します。</p>
+</div>
+</li>
+</ol>
+<h2 id="_5">ナレッジベースのインポート</h2>
+<ol>
+<li>
+<p>以下のコマンドでナレッジベースをインポートします。</p>
+<div class="highlight"><pre><span></span><code>    orchestrate knowledge-bases import -f ./knowledge/sales_knowledge_base_&lt;イニシャル&gt;.yaml
+</code></pre></div>
+</li>
+<li>
+<p>インポートが完了したら、以下のコマンドでナレッジベースの一覧を確認します。</p>
+<div class="highlight"><pre><span></span><code>    orchestrate knowledge-bases list
+</code></pre></div>
+<p><code>sales_knowledge_base_&lt;イニシャル&gt;</code> が表示されれば成功です。</p>
+</li>
+<li>
+<p>ナレッジベースのインデックス構築には少し時間がかかります。以下のコマンドでステータスを確認してください。<code>Ready: true</code> と表示されたら利用可能な状態です。</p>
+<div class="highlight"><pre><span></span><code>    orchestrate knowledge-bases status --name sales_knowledge_base_&lt;イニシャル&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>ドキュメントのサイズや内容によっては、インデックス構築に数十秒〜数分かかることがあります。<code>Ready: false</code> の場合はしばらく待ってから再度確認してください。</p>
+</div>
+</li>
+</ol>
+<h2 id="_6">エージェントへのナレッジベースの追加</h2>
+<p>作成したナレッジベースを <code>finance_agent_&lt;イニシャル&gt;</code> に紐付けます。</p>
+<ol>
+<li>
+<p><code>agents/finance_agent_&lt;イニシャル&gt;.yaml</code> を開き、<code>knowledge_base</code> セクションと <code>description</code>・<code>instructions</code>・<code>welcome_content</code>・<code>starter_prompts</code> を以下のように更新して保存してください。</p>
+<div class="highlight"><span class="filename">finance_agent_<イニシャル>.yaml</span><pre><span></span><code><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native</span>
+<span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">finance_agent_&lt;イニシャル&gt;</span>
+<span class="nt">llm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">groq/openai/gpt-oss-120b</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">企業情報・株価調査と人材営業提案を支援する、法人営業担当向けのエージェントです。</span>
+<span class="nt">instructions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">あなたは人材ビジネスの法人営業担当者の訪問前調査を支援するエージェントです。</span>
+<span class="w">  </span><span class="no">以下の2種類の情報源を使い分けて回答してください。</span>
+<span class="w">  </span><span class="no">- 株価や財務指標（PER、PBRなど）のリアルタイムデータはツールを使用して取得してください。</span>
+<span class="w">  </span><span class="no">- 人材業界のトレンド情報や営業ノウハウについてはナレッジベースを参照してください。</span>
+<span class="w">  </span><span class="no">回答は必ず日本語で行ってください。</span>
+<span class="nt">knowledge_base</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sales_knowledge_base_&lt;イニシャル&gt;</span>
+<span class="nt">welcome_content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">welcome_message</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;訪問前企業調査エージェント&quot;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;訪問前の企業調査・人材提案準備をサポートします&quot;</span>
+<span class="nt">starter_prompts</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">is_default_prompts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">prompts</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prompt_id_1&quot;</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;人材業界のトレンド&quot;</span>
+<span class="w">      </span><span class="nt">subtitle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;最近の人材業界の動向を確認します。&quot;</span>
+<span class="w">      </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;最近の人材業界の主要なトレンドを教えてください。&quot;</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;active&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prompt_id_2&quot;</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IT・通信業向け人材提案&quot;</span>
+<span class="w">      </span><span class="nt">subtitle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IT・通信業への人材提案で押さえるべきポイントを確認します。&quot;</span>
+<span class="w">      </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IT・通信業のクライアントへの人材派遣・紹介提案で押さえておくべきポイントを教えてください。&quot;</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;active&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prompt_id_3&quot;</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;製造業向け人材提案&quot;</span>
+<span class="w">      </span><span class="nt">subtitle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;製造業への人材提案で押さえるべきポイントを確認します。&quot;</span>
+<span class="w">      </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;製造業のクライアントへの人材派遣・紹介提案で押さえておくべきポイントを教えてください。&quot;</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;active&quot;</span>
+<span class="nt">guidelines</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">display_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;大阪出身&quot;</span>
+<span class="w">  </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;顧客が大阪出身&quot;</span>
+<span class="w">  </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;大阪弁で会話してください。&quot;</span>
+<span class="nt">tools</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_stock_quote</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_company_info</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>knowledge_base</code> にはナレッジベース名をリストで指定します。1つのエージェントに複数のナレッジベースを割り当てることも可能です。</p>
+</div>
+</li>
+<li>
+<p>以下のコマンドでエージェントを更新します。</p>
+<div class="highlight"><pre><span></span><code>    orchestrate agents import -f ./agents/finance_agent_&lt;イニシャル&gt;.yaml
+</code></pre></div>
+</li>
+</ol>
+<h2 id="_7">エージェントの動作確認</h2>
+<ol>
+<li>
+<p>watsonx Orchestrate SaaSのチャットUIにアクセスし、<strong>New Chat</strong> をクリックして <code>finance_agent_&lt;イニシャル&gt;</code> を開きます。スターター・プロンプトが3つ表示されているはずです。</p>
+</li>
+<li>
+<p>まず、ナレッジベースが正しく機能しているか確認します。<strong>「人材業界のトレンド」</strong> をクリックしてみましょう。</p>
+<p>ナレッジベースに格納した <code>hr_industry_trends.txt</code> の内容をもとに回答が返ってくるはずです。</p>
+</li>
+<li>
+<p>次に、ツールとナレッジの<strong>組み合わせ</strong>を体験します。チャットを更新して、以下のように入力してみましょう。</p>
+<div class="highlight"><pre><span></span><code>    IBMへの訪問前に確認すべき財務情報と、提案時のポイントを教えてください。
+</code></pre></div>
+<p>エージェントが以下の2つを組み合わせて回答することを確認してください。
+- <code>get_stock_quote</code> / <code>get_company_info</code> ツールで取得したリアルタイムの財務データ
+- ナレッジベースから検索した「人材業界トレンド・営業ノウハウ」</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Show Reasoning</strong> をクリックして展開すると、ツール呼び出しとナレッジ検索がどのように実行されたかを確認することができます。</p>
+</div>
+</li>
+<li>
+<p>ナレッジベースにない情報を聞いてみましょう。</p>
+<div class="highlight"><pre><span></span><code>    IBMの創業者は誰ですか？
+</code></pre></div>
+<p>ナレッジベースに含まれていない情報はLLMの学習データから回答されます。ナレッジベースの情報と区別して回答されることを確認してください。</p>
+</li>
+</ol>
+<h2 id="_8">ナレッジベースの管理コマンド</h2>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orchestrate knowledge-bases list</code></td>
+<td>ナレッジベースの一覧を表示</td>
+</tr>
+<tr>
+<td><code>orchestrate knowledge-bases status --name &lt;name&gt;</code></td>
+<td>ナレッジベースのステータスを確認</td>
+</tr>
+<tr>
+<td><code>orchestrate knowledge-bases import -f &lt;file&gt;</code></td>
+<td>ナレッジベースのインポート（更新）</td>
+</tr>
+<tr>
+<td><code>orchestrate knowledge-bases export -n &lt;name&gt; -o &lt;file&gt;</code></td>
+<td>ナレッジベースの設定をエクスポート</td>
+</tr>
+<tr>
+<td><code>orchestrate knowledge-bases remove --name &lt;name&gt;</code></td>
+<td>ナレッジベースの削除</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_9">お疲れさまでした！</h2>
+<p>このLabでは、ADKを用いて組み込みナレッジベースを作成し、既存の <code>finance_agent_&lt;イニシャル&gt;</code> に追加する手順について学びました。
+<strong>ツール（リアルタイムデータ）＋ナレッジ（社内文書）</strong> を組み合わせることで、LLMの学習データにない社内固有の情報をエージェントに持たせることができます。これはRAG（Retrieval-Augmented Generation）の典型的なユースケースです。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>
