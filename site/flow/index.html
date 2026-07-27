@@ -1,0 +1,997 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../knowledge/">
+      
+      
+        <link rel="next" href="../plugin/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>フロー Lab - ADK ハンズオン - ナレッジ Option</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href=".." title="ADK ハンズオン - ナレッジ Option" class="md-header__button md-logo" aria-label="ADK ハンズオン - ナレッジ Option" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ADK ハンズオン - ナレッジ Option
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              フロー Lab
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ADK ハンズオン - ナレッジ Option" class="md-nav__button md-logo" aria-label="ADK ハンズオン - ナレッジ Option" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ADK ハンズオン - ナレッジ Option
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ホーム
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ナレッジ Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    フロー Lab
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    フロー Lab
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      フローとは
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      環境のactivate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      フローの作成
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="フローの作成">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1foreach-agent-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1：最小構成（Foreach + Agent Node）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2branch-node-prompt-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2：Branch Node と Prompt Node を追加する（オプション）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      フローの管理コマンド
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    プラグイン Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      フローとは
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      環境のactivate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      フローの作成
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="フローの作成">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1foreach-agent-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1：最小構成（Foreach + Agent Node）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2branch-node-prompt-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2：Branch Node と Prompt Node を追加する（オプション）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      フローの管理コマンド
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">フローを作ってみよう！</h1>
+<p>これまでの Lab では、<code>finance_agent</code> にツールとナレッジベースを組み込み、1社ずつ対話的に調査できるエージェントを作りました。しかし営業の現場では「担当企業リストを一括で調べたい」「業種に応じて提案観点を自動で切り替えたい」といったニーズがあります。</p>
+<p>このLabでは、<strong>Agentic Workflow（フロー）</strong> を使って <code>finance_agent</code> をノードとして組み込み、複数企業の訪問前調査レポートを自動生成するフローを構築します。完成後は新しく作成する <code>report_agent</code> からこのフローを呼び出します。</p>
+<table>
+<thead>
+<tr>
+<th>ノード</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Foreach Node</strong></td>
+<td>企業リストを1社ずつ反復処理する</td>
+</tr>
+<tr>
+<td><strong>Agent Node</strong></td>
+<td><code>finance_agent</code> を呼び出して財務情報と提案ポイントを取得する</td>
+</tr>
+<tr>
+<td><strong>Branch Node</strong></td>
+<td>取得した業種（sector）で処理を分岐する（オプション）</td>
+</tr>
+<tr>
+<td><strong>Prompt Node</strong></td>
+<td>業種別の観点でレポートを整形する（オプション）</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>このLabは <strong>ナレッジ Lab</strong> が完了していることを前提とします。ナレッジベース付きの <code>finance_agent_&lt;イニシャル&gt;</code> が構築済みの状態から始めてください。</p>
+</div>
+<h2 id="_2">フローとは</h2>
+<p>Agentic Workflow（フロー）は、エージェントやツール、LLMなどの処理をノードとして組み合わせ、複雑な業務ロジックを自動実行する仕組みです。フローは<strong>ツールとしてインポート</strong>し、エージェントに紐付けて使います。</p>
+<p>エージェントが「何を話すか」を担うのに対し、フローは「どの順番で何を実行するか」を担います。</p>
+<h2 id="activate">環境のactivate</h2>
+<ol>
+<li>SaaS環境がactivateされていることを確認します。
+    <div class="highlight"><pre><span></span><code>orchestrate env list
+</code></pre></div>
+    対象のSaaS環境に <code>*</code>（アスタリスク）が付いていれば準備完了です。まだの場合は以下のコマンドでactivateしてください。
+    <div class="highlight"><pre><span></span><code>orchestrate env activate &lt;your-env-name&gt;
+</code></pre></div></li>
+</ol>
+<h2 id="_3">フローの作成</h2>
+<h3 id="step-1foreach-agent-node">Step 1：最小構成（Foreach + Agent Node）</h3>
+<p>まず、企業リストを反復しながら <code>finance_agent</code> を呼び出す最小構成のフローを作成します。</p>
+<div class="admonition tip">
+<p class="admonition-title">処理時間について</p>
+<p>このフローは Foreach 内で <code>finance_agent</code> が yfinance ツールを呼び出し、LLM が回答を生成するため、<strong>企業1社あたり15〜30秒程度</strong>かかります。まずは<strong>1社</strong>で動作確認してから、複数社に増やすことをおすすめします。</p>
+</div>
+<ol>
+<li>
+<p><code>flow</code> フォルダを必要に応じて作成し、以下の内容で <code>visit_report_flow_&lt;イニシャル&gt;.py</code> を作成します。</p>
+<div class="highlight"><span class="filename">visit_report_flow_<イニシャル>.py</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_orchestrate.flow_builder.flows</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flow</span><span class="p">,</span> <span class="n">flow</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span><span class="p">,</span> <span class="n">Branch</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># 入出力スキーマ</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FlowInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;フローへの入力。調査対象の企業ティッカーシンボルのリストを受け取ります。&quot;&quot;&quot;</span>
+    <span class="n">companies</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;調査対象の企業ティッカーシンボルのリスト。例：[&#39;IBM&#39;, &#39;JPM&#39;, &#39;MSFT&#39;]&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CompanyRecord</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Foreach ノードが1反復ごとに処理するアイテムのスキーマ。&quot;&quot;&quot;</span>
+    <span class="n">company</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業のティッカーシンボル&quot;</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentOutput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;finance_agent_&lt;イニシャル&gt; から受け取る出力スキーマ。&quot;&quot;&quot;</span>
+    <span class="n">sector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業の業種（例：Technology, Financial Services）&quot;</span><span class="p">)</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;財務情報と提案ポイントをまとめたテキスト（300字以内の箇条書き）&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CompanyReport</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;1社分の調査レポート。&quot;&quot;&quot;</span>
+    <span class="n">company</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業のティッカーシンボル&quot;</span><span class="p">)</span>
+    <span class="n">sector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業の業種&quot;</span><span class="p">)</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;財務情報と提案ポイントをまとめたテキスト&quot;</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FlowOutput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;フロー全体の出力。各企業の調査レポートリストを返します。&quot;&quot;&quot;</span>
+    <span class="n">reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CompanyReport</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業ごとの訪問前調査レポートのリスト&quot;</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># フロー定義</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="nd">@flow</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;visit_report_flow_&lt;イニシャル&gt;&quot;</span><span class="p">,</span>
+    <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;訪問前調査レポート一括生成_&lt;イニシャル&gt;&quot;</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業リストを入力すると、各企業の財務情報と提案ポイントを含む訪問前調査レポートを一括生成します。&quot;</span><span class="p">,</span>
+    <span class="n">input_schema</span><span class="o">=</span><span class="n">FlowInput</span><span class="p">,</span>
+    <span class="n">output_schema</span><span class="o">=</span><span class="n">FlowOutput</span><span class="p">,</span>  <span class="c1"># チャット UI に結果を返すために必須</span>
+    <span class="c1"># suppress_agent_summarization=False は ADK v2.13.0 以降で使用可能</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_visit_report_flow</span><span class="p">(</span><span class="n">aflow</span><span class="p">:</span> <span class="n">Flow</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;企業リストを Foreach で反復し、各社の調査レポートを生成するフロー。&quot;&quot;&quot;</span>
+
+    <span class="c1"># Foreach ノード — 企業リストを1社ずつ処理</span>
+    <span class="n">foreach_flow</span><span class="p">:</span> <span class="n">Flow</span> <span class="o">=</span> <span class="n">aflow</span><span class="o">.</span><span class="n">foreach</span><span class="p">(</span><span class="n">item_schema</span><span class="o">=</span><span class="n">CompanyRecord</span><span class="p">)</span>
+
+    <span class="c1"># Agent ノード（Foreach 内）</span>
+    <span class="c1"># finance_agent_&lt;イニシャル&gt; を呼び出し、財務情報と業種・提案ポイントを取得する</span>
+    <span class="c1"># {parent._current_item.company} で Foreach の現在アイテムのティッカーシンボルをメッセージに埋め込む</span>
+    <span class="n">research_node</span> <span class="o">=</span> <span class="n">foreach_flow</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;research_agent_node&quot;</span><span class="p">,</span>
+        <span class="n">agent</span><span class="o">=</span><span class="s2">&quot;finance_agent_&lt;イニシャル&gt;&quot;</span><span class="p">,</span>
+        <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;企業調査&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;finance_agent_&lt;イニシャル&gt; を使って企業の財務情報と提案ポイントを調査します。&quot;</span><span class="p">,</span>
+        <span class="n">message</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;ティッカーシンボル「</span><span class="si">{parent._current_item.company}</span><span class="s2">」について以下を調べてください。</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;・業種（sector）</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;・直近の売上・利益などの財務ハイライト（2〜3点）</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;・営業訪問前に押さえるべき提案ポイント（2〜3点）</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;回答は簡潔な箇条書きで、300字以内の日本語でまとめてください。&quot;</span>
+        <span class="p">),</span>
+        <span class="n">output_schema</span><span class="o">=</span><span class="n">AgentOutput</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Foreach 内のエッジ定義</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="n">research_node</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+
+    <span class="c1"># メインフローのエッジ定義</span>
+    <span class="n">aflow</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="n">foreach_flow</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">aflow</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><code>@flow</code> デコレータでフローの名前・説明・入出力スキーマを定義します。</li>
+<li><strong><code>output_schema</code></strong> にフロー全体の出力型を指定します。これがないとフロー完了後もプレビューチャットがローディングのまま止まるため、必ず指定してください。</li>
+<li><strong><code>suppress_agent_summarization=False</code></strong> を指定することで、フロー完了後にエージェントが結果を自然言語で要約してチャット UI に表示します。デフォルト（<code>True</code>=スキップ）のままだと、出力がチャットに返ってこない場合があります。</li>
+<li><code>aflow.foreach()</code> で Foreach ノードを作成し、<code>item_schema</code> に1反復分のデータ構造を指定します。</li>
+<li><code>foreach_flow.agent()</code> で Foreach の内側にエージェントノードを追加します。<code>agent</code> パラメータには、インポート済みのエージェント名を文字列で指定します。</li>
+<li><code>message</code> パラメータがエージェントへの指示になります。<code>{parent._current_item.&lt;フィールド名&gt;}</code> の形式で、Foreach の現在アイテムの値をメッセージに埋め込めます。これを指定しないと、エージェントがどの企業を調査すべきか分からず逆質問してしまうため、必ず含めてください。</li>
+<li>回答を<strong>箇条書き・300字以内</strong>と指定することで LLM の生成時間を大幅に短縮できます。</li>
+</ul>
+</div>
+</li>
+<li>
+<p>以下のコマンドでフローをインポートします。フローは<strong>ツールの一種</strong>としてインポートします。
+    <div class="highlight"><pre><span></span><code>orchestrate tools import -k flow -f ./flow/visit_report_flow_&lt;イニシャル&gt;.py
+</code></pre></div></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>-k flow</code> がフローのインポートを示すオプションです。フロー内で <code>yfinance</code> など外部ライブラリを使うツールが <code>finance_agent</code> 経由で呼ばれる場合、フロー自体には requirements.txt の指定は不要です。</p>
+</div>
+</li>
+<li>
+<p>インポートが完了したら、ツールの一覧を確認します。
+    <div class="highlight"><pre><span></span><code>orchestrate tools list
+</code></pre></div>
+    <code>visit_report_flow_&lt;イニシャル&gt;</code> が表示されれば成功です。</p>
+</li>
+<li>
+<p><code>agents</code> フォルダ配下に、以下の内容で <code>report_agent_&lt;イニシャル&gt;.yaml</code> を作成します。
+    <div class="highlight"><span class="filename">report_agent_<イニシャル>.yaml</span><pre><span></span><code><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native</span>
+<span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">report_agent_&lt;イニシャル&gt;</span>
+<span class="nt">llm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">groq/openai/gpt-oss-120b</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">複数企業の訪問前調査レポートを一括生成するエージェントです。</span>
+<span class="nt">instructions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">あなたは営業担当者の訪問前調査を支援するエージェントです。</span>
+<span class="w">  </span><span class="no">企業名を受け取ったら、まず証券取引所で使われるティッカーシンボルに変換し、</span>
+<span class="w">  </span><span class="no">visit_report_flow_&lt;イニシャル&gt; を使って各企業の訪問前調査レポートを一括生成してください。</span>
+<span class="w">  </span><span class="no">回答は必ず日本語で行ってください。</span>
+<span class="nt">tools</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">visit_report_flow_&lt;イニシャル&gt;</span>
+<span class="nt">welcome_content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">welcome_message</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;訪問前調査レポート一括生成エージェント&quot;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;企業リストを渡すと、各社の訪問前調査レポートを一括生成します&quot;</span>
+<span class="nt">starter_prompts</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">is_default_prompts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">prompts</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prompt_id_1&quot;</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1社の調査レポート（動作確認用）&quot;</span>
+<span class="w">      </span><span class="nt">subtitle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IBMの訪問前調査レポートを生成します。まずここで動作を確認してください。&quot;</span>
+<span class="w">      </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IBMの訪問前調査レポートを作成してください。&quot;</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;active&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prompt_id_2&quot;</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3社の調査レポート&quot;</span>
+<span class="w">      </span><span class="nt">subtitle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IBM・Microsoft・Visaの訪問前調査レポートを一括生成します。&quot;</span>
+<span class="w">      </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IBM、Microsoft、Visaの3社の訪問前調査レポートを作成してください。&quot;</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;active&quot;</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><code>report_agent_&lt;イニシャル&gt;</code> をインポートします。
+    <div class="highlight"><pre><span></span><code>orchestrate agents import -f ./agents/report_agent_&lt;イニシャル&gt;.yaml
+</code></pre></div></p>
+</li>
+<li>
+<p>チャットUIで <code>report_agent_&lt;イニシャル&gt;</code> を開き、スターター・プロンプト <strong>「1社の調査レポート（動作確認用）」</strong> をクリックして動作を確認します。
+    IBMの調査結果が返ってくることを確認してください。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Show Reasoning</strong> をクリックすると、Foreach ノードが1回実行され、<code>finance_agent</code> が呼ばれていることを確認できます。動作確認後、「3社の調査レポート」プロンプトで複数社処理も試してみましょう。</p>
+</div>
+</li>
+</ol>
+<hr />
+<h3 id="step-2branch-node-prompt-node">Step 2：Branch Node と Prompt Node を追加する（オプション）</h3>
+<div class="admonition info">
+<p class="admonition-title">このステップはオプションです</p>
+<p>Branch Node と Prompt Node を追加することで、業種（sector）によってレポートの観点を自動的に切り替えられます。時間に余裕がある場合、または基本シナリオの動作確認が済んだ後に試してください。</p>
+</div>
+<p>業種（sector）によってレポートの観点を切り替えるために、Branch Node と Prompt Node を追加します。
+<code>visit_report_flow_&lt;イニシャル&gt;.py</code> を以下の内容に更新してください。</p>
+<div class="highlight"><span class="filename">visit_report_flow_<イニシャル>.py</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_orchestrate.flow_builder.flows</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flow</span><span class="p">,</span> <span class="n">flow</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span><span class="p">,</span> <span class="n">Branch</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># 入出力スキーマ</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FlowInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;フローへの入力。調査対象の企業ティッカーシンボルのリストを受け取ります。&quot;&quot;&quot;</span>
+    <span class="n">companies</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;調査対象の企業ティッカーシンボルのリスト。例：[&#39;IBM&#39;, &#39;JPM&#39;, &#39;MSFT&#39;]&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CompanyRecord</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Foreach ノードが1反復ごとに処理するアイテムのスキーマ。&quot;&quot;&quot;</span>
+    <span class="n">company</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業のティッカーシンボル&quot;</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentOutput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;finance_agent_&lt;イニシャル&gt; から受け取る出力スキーマ。&quot;&quot;&quot;</span>
+    <span class="n">sector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業の業種（例：Technology, Financial Services）&quot;</span><span class="p">)</span>
+    <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;財務情報と提案ポイントをまとめたテキスト（300字以内の箇条書き）&quot;</span>
+    <span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ReportOutput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Prompt ノードが生成する1社分のレポート。&quot;&quot;&quot;</span>
+    <span class="n">company</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業のティッカーシンボル&quot;</span><span class="p">)</span>
+    <span class="n">sector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;業種&quot;</span><span class="p">)</span>
+    <span class="n">report</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;訪問前調査レポート本文&quot;</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FlowOutput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;フロー全体の出力。各企業のレポートリストを返します。&quot;&quot;&quot;</span>
+    <span class="n">reports</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ReportOutput</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業ごとの訪問前調査レポートのリスト&quot;</span><span class="p">,</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># フロー定義</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="nd">@flow</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;visit_report_flow_&lt;イニシャル&gt;&quot;</span><span class="p">,</span>
+    <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;訪問前調査レポート一括生成【&lt;イニシャル&gt;】&quot;</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;企業リストを入力すると、各企業の財務情報と提案ポイントを含む訪問前調査レポートを一括生成します。&quot;</span><span class="p">,</span>
+    <span class="n">input_schema</span><span class="o">=</span><span class="n">FlowInput</span><span class="p">,</span>
+    <span class="n">output_schema</span><span class="o">=</span><span class="n">FlowOutput</span><span class="p">,</span>  <span class="c1"># チャット UI に結果を返すために必須</span>
+    <span class="c1"># suppress_agent_summarization=False は ADK v2.13.0 以降で使用可能</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_visit_report_flow</span><span class="p">(</span><span class="n">aflow</span><span class="p">:</span> <span class="n">Flow</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Flow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;企業リストを Foreach で反復し、各社の調査レポートを生成するフロー。&quot;&quot;&quot;</span>
+
+    <span class="c1"># Foreach ノード — 企業リストを1社ずつ処理</span>
+    <span class="n">foreach_flow</span><span class="p">:</span> <span class="n">Flow</span> <span class="o">=</span> <span class="n">aflow</span><span class="o">.</span><span class="n">foreach</span><span class="p">(</span><span class="n">item_schema</span><span class="o">=</span><span class="n">CompanyRecord</span><span class="p">)</span>
+
+    <span class="c1"># Agent ノード（Foreach 内）</span>
+    <span class="c1"># {parent._current_item.company} で Foreach の現在アイテムのティッカーシンボルをメッセージに埋め込む</span>
+    <span class="n">research_node</span> <span class="o">=</span> <span class="n">foreach_flow</span><span class="o">.</span><span class="n">agent</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;research_agent_node&quot;</span><span class="p">,</span>
+        <span class="n">agent</span><span class="o">=</span><span class="s2">&quot;finance_agent_&lt;イニシャル&gt;&quot;</span><span class="p">,</span>
+        <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;企業調査&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;finance_agent_&lt;イニシャル&gt; を使って企業の財務情報と提案ポイントを調査します。&quot;</span><span class="p">,</span>
+        <span class="n">message</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;ティッカーシンボル「</span><span class="si">{parent._current_item.company}</span><span class="s2">」について以下を調べてください。</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;・業種（sector）</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;・直近の売上・利益などの財務ハイライト（2〜3点）</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;・営業訪問前に押さえるべき提案ポイント（2〜3点）</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;回答は簡潔な箇条書きで、300字以内の日本語でまとめてください。&quot;</span>
+        <span class="p">),</span>
+        <span class="n">output_schema</span><span class="o">=</span><span class="n">AgentOutput</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Branch ノード（Foreach 内）</span>
+    <span class="c1"># research_node の出力 sector の値で処理を分岐する</span>
+    <span class="n">sector_branch</span><span class="p">:</span> <span class="n">Branch</span> <span class="o">=</span> <span class="n">foreach_flow</span><span class="o">.</span><span class="n">conditions</span><span class="p">()</span>
+    <span class="n">tech_path</span> <span class="o">=</span> <span class="n">sector_branch</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span>
+        <span class="n">expression</span><span class="o">=</span><span class="s2">&quot;flow.nodes.research_agent_node.sector.lower() == &#39;technology&#39;&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">financial_path</span> <span class="o">=</span> <span class="n">sector_branch</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span>
+        <span class="n">expression</span><span class="o">=</span><span class="s2">&quot;flow.nodes.research_agent_node.sector.lower() == &#39;financial services&#39;&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">default_path</span> <span class="o">=</span> <span class="n">sector_branch</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Prompt ノード（Foreach 内）</span>
+    <span class="c1"># 各パスで system_prompt の観点だけを変えてレポートを整形する</span>
+    <span class="n">prompt_tech</span> <span class="o">=</span> <span class="n">foreach_flow</span><span class="o">.</span><span class="n">prompt</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;prompt_tech&quot;</span><span class="p">,</span>
+        <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;テック企業向けレポート整形&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;テクノロジー企業向けの提案観点でレポートを整形します。&quot;</span><span class="p">,</span>
+        <span class="n">system_prompt</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;あなたは法人営業の提案書作成を支援するアシスタントです。&quot;</span>
+            <span class="s2">&quot;入力された企業の調査結果を、DX投資余力・クラウド移行状況・競合との差別化の&quot;</span>
+            <span class="s2">&quot;3つの観点でまとめ、日本語の訪問前調査レポートを作成してください。&quot;</span>
+        <span class="p">),</span>
+        <span class="n">user_prompt</span><span class="o">=</span><span class="s2">&quot;以下の調査結果をもとにレポートを作成してください。</span><span class="se">\n</span><span class="si">{summary}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">llm</span><span class="o">=</span><span class="s2">&quot;groq/openai/gpt-oss-120b&quot;</span><span class="p">,</span>
+        <span class="n">output_schema</span><span class="o">=</span><span class="n">ReportOutput</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">prompt_financial</span> <span class="o">=</span> <span class="n">foreach_flow</span><span class="o">.</span><span class="n">prompt</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;prompt_financial&quot;</span><span class="p">,</span>
+        <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;金融企業向けレポート整形&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;金融サービス企業向けの提案観点でレポートを整形します。&quot;</span><span class="p">,</span>
+        <span class="n">system_prompt</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;あなたは法人営業の提案書作成を支援するアシスタントです。&quot;</span>
+            <span class="s2">&quot;入力された企業の調査結果を、規制対応コスト・業務効率化・セキュリティ課題の&quot;</span>
+            <span class="s2">&quot;3つの観点でまとめ、日本語の訪問前調査レポートを作成してください。&quot;</span>
+        <span class="p">),</span>
+        <span class="n">user_prompt</span><span class="o">=</span><span class="s2">&quot;以下の調査結果をもとにレポートを作成してください。</span><span class="se">\n</span><span class="si">{summary}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">llm</span><span class="o">=</span><span class="s2">&quot;groq/openai/gpt-oss-120b&quot;</span><span class="p">,</span>
+        <span class="n">output_schema</span><span class="o">=</span><span class="n">ReportOutput</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">prompt_default</span> <span class="o">=</span> <span class="n">foreach_flow</span><span class="o">.</span><span class="n">prompt</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;prompt_default&quot;</span><span class="p">,</span>
+        <span class="n">display_name</span><span class="o">=</span><span class="s2">&quot;汎用レポート整形&quot;</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;業種を問わない汎用フォーマットでレポートを整形します。&quot;</span><span class="p">,</span>
+        <span class="n">system_prompt</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">&quot;あなたは法人営業の提案書作成を支援するアシスタントです。&quot;</span>
+            <span class="s2">&quot;入力された企業の調査結果を、財務状況のサマリーと主要な提案機会の&quot;</span>
+            <span class="s2">&quot;2つの観点でまとめ、日本語の訪問前調査レポートを作成してください。&quot;</span>
+        <span class="p">),</span>
+        <span class="n">user_prompt</span><span class="o">=</span><span class="s2">&quot;以下の調査結果をもとにレポートを作成してください。</span><span class="se">\n</span><span class="si">{summary}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">llm</span><span class="o">=</span><span class="s2">&quot;groq/openai/gpt-oss-120b&quot;</span><span class="p">,</span>
+        <span class="n">output_schema</span><span class="o">=</span><span class="n">ReportOutput</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Foreach 内のエッジ定義</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="n">research_node</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">research_node</span><span class="p">,</span> <span class="n">sector_branch</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">tech_path</span><span class="p">,</span> <span class="n">prompt_tech</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">financial_path</span><span class="p">,</span> <span class="n">prompt_financial</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">default_path</span><span class="p">,</span> <span class="n">prompt_default</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">prompt_tech</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">prompt_financial</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+    <span class="n">foreach_flow</span><span class="o">.</span><span class="n">edge</span><span class="p">(</span><span class="n">prompt_default</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+
+    <span class="c1"># メインフローのエッジ定義</span>
+    <span class="n">aflow</span><span class="o">.</span><span class="n">sequence</span><span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="n">foreach_flow</span><span class="p">,</span> <span class="n">END</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">aflow</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><code>@flow</code> デコレータに <strong><code>output_schema=FlowOutput</code></strong> と <strong><code>suppress_agent_summarization=False</code></strong> を必ず指定してください（Step 1 と同様の理由）。</li>
+<li><code>foreach_flow.conditions()</code> で Branch ノードを作成します。</li>
+<li><code>expression</code> には Python 式を文字列で指定します。<code>flow.nodes.&lt;ノード名&gt;.&lt;フィールド名&gt;</code> の形式で前のノードの出力を参照できます。</li>
+<li><code>default=True</code> を指定した条件は、どの条件にも一致しない場合に実行されます。</li>
+<li><code>foreach_flow.prompt()</code> で Prompt ノードを作成します。3つのノードは <code>system_prompt</code> の観点だけが異なります。</li>
+<li><code>user_prompt</code> の <code>{summary}</code> は前のノード（<code>research_agent_node</code>）の出力フィールド <code>summary</code> に自動マッピングされます。</li>
+</ul>
+</div>
+<p>フローを再インポートします。
+<div class="highlight"><pre><span></span><code>orchestrate tools import -k flow -f ./flow/visit_report_flow_&lt;イニシャル&gt;.py
+</code></pre></div></p>
+<p>チャットで以下のように入力して、業種別に整形されたレポートが返ってくることを確認してください。
+<div class="highlight"><pre><span></span><code>IBM、Microsoft、Visaの3社の訪問前調査レポートを作成してください。
+</code></pre></div></p>
+<ul>
+<li>IBM・Microsoft（Technology）はDX投資余力・クラウド移行・競合比較の観点でまとめられること</li>
+<li>Visa（Financial Services）は規制対応・業務効率化・セキュリティの観点でまとめられること</li>
+</ul>
+<p>をそれぞれ確認してください。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Show Reasoning</strong> で Branch ノードの分岐結果と、それぞれの Prompt ノードが呼ばれていることを確認してみましょう。</p>
+</div>
+<hr />
+<h2 id="_4">フローの管理コマンド</h2>
+<p>フローはツールとして管理されます。通常のツールと同じコマンドが使えます。</p>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orchestrate tools list</code></td>
+<td>ツール（フロー含む）の一覧を表示</td>
+</tr>
+<tr>
+<td><code>orchestrate tools import -k flow -f &lt;file&gt;</code></td>
+<td>フローのインポート（更新）</td>
+</tr>
+<tr>
+<td><code>orchestrate tools export -n &lt;name&gt; -o &lt;file&gt;</code></td>
+<td>フローのエクスポート</td>
+</tr>
+<tr>
+<td><code>orchestrate tools remove -n &lt;name&gt;</code></td>
+<td>フローの削除</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">お疲れさまでした！</h2>
+<p>このLabでは、ADKを用いて Agentic Workflow（フロー）を構築し、既存の <code>finance_agent_&lt;イニシャル&gt;</code> をエージェントノードとして活用する手順について学びました。</p>
+<ul>
+<li><strong>Foreach Node</strong> でリストを反復処理し、複数企業を一括で処理できるようにしました</li>
+<li><strong>Agent Node</strong> で <code>finance_agent_&lt;イニシャル&gt;</code> をフローのノードとして組み込みました</li>
+<li>（オプション）<strong>Branch Node</strong> で業種に応じて処理を切り替えました</li>
+<li>（オプション）<strong>Prompt Node</strong> で LLM を直接呼び出し、業種別の観点でレポートを整形しました</li>
+</ul>
+<p>フローを使うことで、エージェントを「会話の相手」としてではなく「処理の部品」として活用し、より複雑な業務ロジックを自動化できます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

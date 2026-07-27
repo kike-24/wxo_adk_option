@@ -412,3 +412,48 @@ IBM、Microsoft、Visaの3社の訪問前調査レポートを作成してくだ
 - （オプション）**Prompt Node** で LLM を直接呼び出し、業種別の観点でレポートを整形しました
 
 フローを使うことで、エージェントを「会話の相手」としてではなく「処理の部品」として活用し、より複雑な業務ロジックを自動化できます。
+
+---
+
+## 発展：Toolkit について
+
+このシナリオでは `get_stock_quote` と `get_company_info` を**個別のツール**としてインポートしました。これは最も手軽な方法ですが、フロー内で Foreach が実行されるたびに各ツールが呼び出されるため、ツール呼び出し数が多くなるほど起動オーバーヘッドが積み重なります。
+
+ADKには、複数の関連ツールを1つのまとまりとして管理・実行する **Toolkit（ツールキット）** という仕組みがあります。
+
+| 方式 | 起動モデル | 向いているケース |
+|------|-----------|----------------|
+| **スタンドアロンツール**（今回） | ツール呼び出しごとにプロセス起動（約100〜300ms のオーバーヘッド） | プロトタイプ・呼び出し頻度が低い場合 |
+| **Toolkit** | 共有プロセスで実行（起動後はオーバーヘッドなし） | 頻繁に呼び出す複数の関連ツールをまとめたい場合 |
+
+`get_stock_quote` と `get_company_info` のように**関連性が高く・フローから繰り返し呼ばれるツール**は、Toolkit としてまとめると呼び出しごとの待ち時間を削減できます。ただし、Toolkit 内の全ツールは**スレッドセーフ**である必要があります。
+
+**ファイル構造サンプル**
+
+スタンドアロンツール（今回）とToolkitに移行した場合のフォルダ構成の違いは以下の通りです。
+
+```
+# ── 今回（スタンドアロンツール）──────────────────────
+tools/
+├── get_stock_quote.py       # orchestrate tools import -k python -f で個別インポート
+└── get_company_info.py      # orchestrate tools import -k python -f で個別インポート
+
+# ── Toolkit に移行した場合 ─────────────────────────
+finance_toolkit/             # ツールをまとめるフォルダ（package_root）
+├── get_stock_quote.py       # @tool デコレータは変更不要
+├── get_company_info.py      # @tool デコレータは変更不要
+└── requirements.txt         # 共通の依存ライブラリ（yfinance など）
+```
+
+Toolkit に移行する場合のインポートコマンドは以下の通りです。
+
+```bash
+orchestrate toolkits add \
+  --kind python \
+  --name finance_toolkit_<イニシャル> \
+  --description "株価・企業情報取得ツールキット" \
+  --package_root ./finance_toolkit
+```
+
+!!! note "Toolkit を試すには"
+    各ツールファイルの `@tool` デコレータや関数定義は変更不要です。フォルダにまとめて `toolkits add` コマンドを実行するだけで移行できます。詳細は [ADK 公式ドキュメント](https://developer.watson-orchestrate.ibm.com/tools/toolkits/python_toolkits) を参照してください。

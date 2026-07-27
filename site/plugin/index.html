@@ -1,0 +1,914 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../flow/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>プラグイン Lab - ADK ハンズオン - ナレッジ Option</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href=".." title="ADK ハンズオン - ナレッジ Option" class="md-header__button md-logo" aria-label="ADK ハンズオン - ナレッジ Option" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ADK ハンズオン - ナレッジ Option
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              プラグイン Lab
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ADK ハンズオン - ナレッジ Option" class="md-nav__button md-logo" aria-label="ADK ハンズオン - ナレッジ Option" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ADK ハンズオン - ナレッジ Option
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ホーム
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ナレッジ Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    フロー Lab
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    プラグイン Lab
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    プラグイン Lab
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      環境のactivate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      プラグインとは
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1：プラグインの作成とインポート
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2report_agent_" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2：report_agent_&lt;イニシャル&gt; にプラグインを紐づけ
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3：動作確認
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3：動作確認">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#allow_access-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      アクセス拒否の確認（ALLOW_ACCESS: False）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#allow_access-true" class="md-nav__link">
+    <span class="md-ellipsis">
+      アクセス許可の確認（ALLOW_ACCESS: True）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      プラグインの管理コマンド
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      環境のactivate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      プラグインとは
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1：プラグインの作成とインポート
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2report_agent_" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2：report_agent_&lt;イニシャル&gt; にプラグインを紐づけ
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3：動作確認
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3：動作確認">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#allow_access-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      アクセス拒否の確認（ALLOW_ACCESS: False）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#allow_access-true" class="md-nav__link">
+    <span class="md-ellipsis">
+      アクセス許可の確認（ALLOW_ACCESS: True）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      プラグインの管理コマンド
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      お疲れさまでした！
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">プラグインでアクセス制御をしてみよう！</h1>
+<p>これまでの Lab では <code>report_agent</code> を誰でも呼び出せる状態で構築してきました。しかし実際の業務では「このエージェントは営業部のメンバーにしか使わせたくない」といったアクセス制御が必要になります。</p>
+<p>このLabでは、<strong>Pre-invoke プラグイン</strong>を使って <code>report_agent</code> に対するアクセス制御を実装します。
+プラグイン内の <strong>定数フラグ</strong> と <strong>拒否ユーザーリスト</strong> でアクセスを制御する設計にするため、設定変更は該当箇所を書き換えて再インポートするだけです。</p>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-invoke プラグイン</strong></td>
+<td>ユーザーの発話がエージェントに届く前に割り込み、アクセスを許可・拒否する</td>
+</tr>
+<tr>
+<td><strong>ALLOW_ACCESS フラグ</strong></td>
+<td><code>False</code> にするだけで全員拒否（メンテナンスモード）に切り替えられる</td>
+</tr>
+<tr>
+<td><strong>DENIED_USERS リスト</strong></td>
+<td>拒否したいユーザーのメールアドレスを列挙する</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>このLabは <strong>フロー Lab</strong> が完了していることを前提とします。<code>report_agent_&lt;イニシャル&gt;</code> が構築済みの状態から始めてください。</p>
+</div>
+<h2 id="activate">環境のactivate</h2>
+<ol>
+<li>SaaS環境がactivateされていることを確認します。
+    <div class="highlight"><pre><span></span><code>orchestrate env list
+</code></pre></div>
+    対象のSaaS環境に <code>*</code>（アスタリスク）が付いていれば準備完了です。まだの場合は以下のコマンドでactivateしてください。
+    <div class="highlight"><pre><span></span><code>orchestrate env activate &lt;your-env-name&gt;
+</code></pre></div></li>
+</ol>
+<h2 id="_2">プラグインとは</h2>
+<p>プラグインは、エージェントの処理フローに割り込む Python ツールです。<br />
+エージェントが「何を話すか」を担うのに対し、プラグインは「そもそも処理を続けてよいか」を判断します。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>タイミング</th>
+<th>用途例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-invoke（事前）</strong></td>
+<td>エージェントが応答を生成する前</td>
+<td>アクセス制御・入力フィルタリング</td>
+</tr>
+<tr>
+<td>Post-invoke（事後）</td>
+<td>エージェントが応答を返した後</td>
+<td>出力マスキング・コンプライアンスチェック</td>
+</tr>
+</tbody>
+</table>
+<p>このLabでは Pre-invoke プラグインを使います。プラグインは <code>continue_processing</code> フラグで処理の継続・中断を制御します。</p>
+<div class="highlight"><pre><span></span><code>ユーザーの発話
+    ↓
+Pre-invoke プラグイン ──→ continue_processing = False ──→ 拒否メッセージを返す
+    ↓ True
+エージェントが応答を生成
+    ↓
+ユーザーに返答
+</code></pre></div>
+<h2 id="step-1">Step 1：プラグインの作成とインポート</h2>
+<ol>
+<li>
+<p><code>plugins</code> フォルダを作成し、以下の内容で <code>sales_access_plugin_&lt;イニシャル&gt;.py</code> を作成します。</p>
+<div class="highlight"><span class="filename">sales_access_plugin_<イニシャル>.py</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_orchestrate.agent_builder.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">tool</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ibm_watsonx_orchestrate.agent_builder.tools.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PythonToolKind</span><span class="p">,</span>
+    <span class="n">PluginContext</span><span class="p">,</span>
+    <span class="n">AgentPreInvokePayload</span><span class="p">,</span>
+    <span class="n">AgentPreInvokeResult</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># ============================================================</span>
+<span class="c1"># アクセス制御設定</span>
+<span class="c1"># ここを変更して orchestrate tools import で再インポートするだけで</span>
+<span class="c1"># アクセス制御の設定を切り替えられます。</span>
+<span class="c1"># ============================================================</span>
+
+<span class="c1"># 【モード切り替え】</span>
+<span class="c1"># True  : DENIED_USERS リストにいるユーザーのみ拒否（それ以外は全員許可）</span>
+<span class="c1"># False : 全員拒否（メンテナンス時など）</span>
+<span class="n">ALLOW_ACCESS</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="c1"># 【拒否ユーザーリスト】</span>
+<span class="c1"># ALLOW_ACCESS = True のときのみ有効。</span>
+<span class="c1"># 拒否したいユーザーのメールアドレスを追加してください。</span>
+<span class="n">DENIED_USERS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># &quot;user_a@example.com&quot;,</span>
+    <span class="c1"># &quot;user_b@example.com&quot;,</span>
+<span class="p">]</span>
+
+
+<span class="nd">@tool</span><span class="p">(</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;営業部メンバーのみ report_agent_&lt;イニシャル&gt; へのアクセスを許可するプラグイン&quot;</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="n">PythonToolKind</span><span class="o">.</span><span class="n">AGENTPREINVOKE</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sales_access_plugin_</span><span class="o">&lt;</span><span class="n">イニシャル</span><span class="o">&gt;</span><span class="p">(</span>
+    <span class="n">plugin_context</span><span class="p">:</span> <span class="n">PluginContext</span><span class="p">,</span>
+    <span class="n">agent_pre_invoke_payload</span><span class="p">:</span> <span class="n">AgentPreInvokePayload</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentPreInvokeResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;営業部メンバーのみ report_agent_&lt;イニシャル&gt; へのアクセスを許可するプラグイン。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        plugin_context (PluginContext): プラグインのコンテキスト情報。</span>
+<span class="sd">        agent_pre_invoke_payload (AgentPreInvokePayload): エージェントへの入力ペイロード。</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        AgentPreInvokeResult: 処理継続フラグと（拒否時の）メッセージを含む結果。</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">AgentPreInvokeResult</span><span class="p">(</span><span class="n">modified_payload</span><span class="o">=</span><span class="n">agent_pre_invoke_payload</span><span class="p">)</span>
+
+    <span class="c1"># 全員拒否モード（メンテナンス時など）</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ALLOW_ACCESS</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">continue_processing</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">modified_payload</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">&quot;このエージェントは現在メンテナンス中です。&quot;</span>
+            <span class="s2">&quot;しばらくお待ちください。&quot;</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="c1"># ユーザーのメールアドレスを取得</span>
+    <span class="n">user_email</span> <span class="o">=</span> <span class="n">plugin_context</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;context&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;wxo_email_id&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 拒否リストに含まれているか確認</span>
+    <span class="k">if</span> <span class="n">user_email</span> <span class="ow">in</span> <span class="n">DENIED_USERS</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">continue_processing</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">modified_payload</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">&quot;このエージェントは営業部のメンバーのみ利用可能です。&quot;</span>
+            <span class="s2">&quot;アクセス権が必要な場合は管理者にお問い合わせください。&quot;</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="c1"># アクセス許可</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">continue_processing</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><code>kind=PythonToolKind.AGENTPREINVOKE</code> を指定することで、このツールがプラグインとして動作します。</li>
+<li><code>plugin_context.state</code> にはユーザーのメールアドレス（<code>wxo_email_id</code>）などが含まれており、Connectionなしで利用できます。</li>
+<li><code>ALLOW_ACCESS = False</code> にすると全員拒否（メンテナンスモード）になります。</li>
+<li><code>DENIED_USERS</code> リストにメールアドレスを追加すると、そのユーザーだけ拒否できます。</li>
+<li>設定を変更したあとは再インポートが必要です。</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">アクセス制御の切り替え方法</p>
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全員許可（制御なし）</td>
+<td><code>ALLOW_ACCESS = True</code>、<code>DENIED_USERS = []</code></td>
+</tr>
+<tr>
+<td>特定ユーザーだけ拒否</td>
+<td><code>ALLOW_ACCESS = True</code>、<code>DENIED_USERS</code> にメールアドレスを追加</td>
+</tr>
+<tr>
+<td>全員拒否（メンテナンス）</td>
+<td><code>ALLOW_ACCESS = False</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li>
+<p>プラグインをインポートします。
+    <div class="highlight"><pre><span></span><code>orchestrate tools import -k python \
+  -f ./plugins/sales_access_plugin_&lt;イニシャル&gt;.py
+</code></pre></div></p>
+</li>
+<li>
+<p>インポートが完了したら、ツールの一覧を確認します。
+    <div class="highlight"><pre><span></span><code>orchestrate tools list
+</code></pre></div>
+    <code>sales_access_plugin_&lt;イニシャル&gt;</code> が表示されれば成功です。</p>
+</li>
+</ol>
+<h2 id="step-2report_agent_">Step 2：report_agent_&lt;イニシャル&gt; にプラグインを紐づけ</h2>
+<p>作成したプラグインを <code>report_agent_&lt;イニシャル&gt;</code> に紐づけます。</p>
+<ol>
+<li>
+<p><code>agents/report_agent_&lt;イニシャル&gt;.yaml</code> を開き、<code>plugins</code> セクションを追加して保存してください。</p>
+<div class="highlight"><span class="filename">report_agent_<イニシャル>.yaml</span><pre><span></span><code><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">native</span>
+<span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">report_agent_&lt;イニシャル&gt;</span>
+<span class="nt">llm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">groq/openai/gpt-oss-120b</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">複数企業の訪問前調査レポートを一括生成するエージェントです。</span>
+<span class="nt">instructions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">あなたは営業担当者の訪問前調査を支援するエージェントです。</span>
+<span class="w">  </span><span class="no">企業名を受け取ったら、まず証券取引所で使われるティッカーシンボルに変換し、</span>
+<span class="w">  </span><span class="no">visit_report_flow_&lt;イニシャル&gt; を使って各企業の訪問前調査レポートを一括生成してください。</span>
+<span class="w">  </span><span class="no">回答は必ず日本語で行ってください。</span>
+<span class="nt">tools</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">visit_report_flow_&lt;イニシャル&gt;</span>
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">agent_pre_invoke</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">plugin_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sales_access_plugin_&lt;イニシャル&gt;</span>
+<span class="nt">welcome_content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">welcome_message</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;訪問前調査レポート一括生成エージェント&quot;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;企業リストを渡すと、各社の訪問前調査レポートを一括生成します&quot;</span>
+<span class="nt">starter_prompts</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">is_default_prompts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">prompts</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prompt_id_1&quot;</span>
+<span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3社の調査レポート&quot;</span>
+<span class="w">      </span><span class="nt">subtitle</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IBM・Microsoft・Visaの訪問前調査レポートを一括生成します。&quot;</span>
+<span class="w">      </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IBM、Microsoft、Visaの3社の訪問前調査レポートを作成してください。&quot;</span>
+<span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;active&quot;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>plugins.agent_pre_invoke</code> にプラグイン名をリストで指定します。複数のプラグインを登録することも可能で、リストの順番に実行されます。</p>
+</div>
+</li>
+<li>
+<p><code>report_agent_&lt;イニシャル&gt;</code> を更新します。
+    <div class="highlight"><pre><span></span><code>orchestrate agents import -f ./agents/report_agent_&lt;イニシャル&gt;.yaml
+</code></pre></div></p>
+</li>
+</ol>
+<h2 id="step-3">Step 3：動作確認</h2>
+<p>プラグイン適用後の動作を2段階で確認します。まず <code>ALLOW_ACCESS = False</code>（全員拒否）でプラグインが正しく割り込むことを確認し、次に <code>ALLOW_ACCESS = True</code>（許可）に切り替えてエージェントが正常に動作することを確認します。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>フロー Lab でエージェントの正常動作は確認済みのため、ここではプラグイン起因の挙動に絞って確認します。</p>
+</div>
+<h3 id="allow_access-false">アクセス拒否の確認（ALLOW_ACCESS: False）</h3>
+<ol>
+<li>
+<p><code>sales_access_plugin_&lt;イニシャル&gt;.py</code> の <code>ALLOW_ACCESS</code> を <code>False</code> に変更します。
+    <div class="highlight"><pre><span></span><code><span class="n">ALLOW_ACCESS</span> <span class="o">=</span> <span class="kc">False</span>
+</code></pre></div></p>
+</li>
+<li>
+<p>プラグインを再インポートします。
+    <div class="highlight"><pre><span></span><code>orchestrate tools import -k python \
+  -f ./plugins/sales_access_plugin_&lt;イニシャル&gt;.py
+</code></pre></div></p>
+</li>
+<li>
+<p>チャットUIで <code>report_agent_&lt;イニシャル&gt;</code> を開き、スターター・プロンプト <strong>「3社の調査レポート」</strong> をクリックします。</p>
+</li>
+<li>
+<p><code>Plugin execution failed during initial pre-invocation. Please try again.</code> というメッセージが返ってくることを確認してください。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>「failed」という文言ですが、これはプラグインがエラーで落ちたわけではありません。プラグインが正常に実行され <code>continue_processing = False</code> を返したとき、プラットフォームが表示する英語の固定メッセージです。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Show Reasoning</strong> をクリックすると、プラグインが実行されて <code>continue_processing = False</code> が返り、エージェントの処理が止まったことを確認できます。</p>
+</div>
+</li>
+</ol>
+<h3 id="allow_access-true">アクセス許可の確認（ALLOW_ACCESS: True）</h3>
+<ol>
+<li>
+<p><code>sales_access_plugin_&lt;イニシャル&gt;.py</code> の <code>ALLOW_ACCESS</code> を <code>True</code> に戻します。
+    <div class="highlight"><pre><span></span><code><span class="n">ALLOW_ACCESS</span> <span class="o">=</span> <span class="kc">True</span>
+</code></pre></div></p>
+</li>
+<li>
+<p>プラグインを再インポートします。
+    <div class="highlight"><pre><span></span><code>orchestrate tools import -k python \
+  -f ./plugins/sales_access_plugin_&lt;イニシャル&gt;.py
+</code></pre></div></p>
+</li>
+<li>
+<p>再度 <code>report_agent_&lt;イニシャル&gt;</code> にメッセージを送り、レポートが生成されることを確認してください。</p>
+</li>
+</ol>
+<h2 id="_3">プラグインの管理コマンド</h2>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orchestrate tools list</code></td>
+<td>ツール（プラグイン含む）の一覧を表示</td>
+</tr>
+<tr>
+<td><code>orchestrate tools import -k python -f &lt;file&gt;</code></td>
+<td>プラグインのインポート（更新）</td>
+</tr>
+<tr>
+<td><code>orchestrate tools remove -n &lt;name&gt;</code></td>
+<td>プラグインの削除</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">お疲れさまでした！</h2>
+<p>このLabでは、ADKを用いて Pre-invoke プラグインを作成し、<code>report_agent_&lt;イニシャル&gt;</code> にアクセス制御を実装する手順について学びました。</p>
+<ul>
+<li><strong>Pre-invoke プラグイン</strong> でエージェントへのアクセスを許可・拒否できることを確認しました</li>
+<li><strong><code>ALLOW_ACCESS</code> フラグ</strong> を切り替えるだけで全員許可・全員拒否を制御できることを体験しました</li>
+<li><strong><code>DENIED_USERS</code> リスト</strong> に特定ユーザーのメールアドレスを追加することで、きめ細かなアクセス制御ができることを学びました</li>
+<li><code>continue_processing = False</code> を返すとエージェントの処理が止まり、拒否メッセージがユーザーに返ることを確認しました</li>
+</ul>
+<p>プラグインを使うことで、エージェントの動作ロジックに手を触れることなく、アクセス制御・入力フィルタリング・出力マスキングといったセキュリティ要件を後付けで追加できます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>
